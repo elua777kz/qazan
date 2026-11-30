@@ -1,0 +1,7 @@
+{
+  "name": "qazan-frontend",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 5500 ."
+  }
+}

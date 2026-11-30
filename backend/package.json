@@ -1,0 +1,35 @@
+{
+  "name": "qazan-backend",
+  "version": "1.0.0",
+  "description": "Qazan API — цифровая чёрная касса",
+  "main": "src/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:schema": "node scripts/run-sql.js sql/schema.sql",
+    "db:seed": "node scripts/run-sql.js sql/seed.sql",
+    "db:reset": "node scripts/run-sql.js sql/schema.sql sql/seed.sql",
+    "db:studio": "drizzle-kit studio",
+    "test": "node --test --test-concurrency=1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  },
+  "type": "module"
+}

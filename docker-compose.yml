@@ -1,0 +1,14 @@
+# PostgreSQL для Qazan. Данные хранятся в ./pgdata (не коммитится)
+services:
+  db:
+    image: postgres:16
+    container_name: qazan-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qazan
+      POSTGRES_PASSWORD: qazan
+      POSTGRES_DB: qazan
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
