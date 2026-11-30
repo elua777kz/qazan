@@ -9,7 +9,7 @@
 |---|---|
 | Backend | Node.js 20+, Express 5, PostgreSQL 16, Drizzle ORM, bcryptjs, JWT, Zod |
 | Frontend | HTML, CSS, JavaScript (ES-модули, fetch), без сборки |
-| База | Docker Compose (`postgres:16`) |
+| База | PostgreSQL: встроенный (PGlite) или внешний через Docker Compose |
 
 ```
 qazan/
@@ -34,28 +34,24 @@ qazan/
 
 ## Установка и запуск
 
-Нужны **Node.js 20+** и **Docker Desktop** (или свой PostgreSQL).
+Нужен только **Node.js 20+**. База PostgreSQL встроенная (PGlite): ставить ничего не нужно, данные хранятся в `backend/pgdata`. Таблицы и тестовые данные создаются сами при первом запуске.
 
 ```bash
-# 1. База данных
-docker compose up -d
-
-# 2. Бэкенд
 cd backend
-cp .env.example .env        # Windows: copy .env.example .env
 npm install
-npm run db:reset            # создаёт таблицы и заливает тестовые данные
-npm run dev                 # http://localhost:3000/api/health
-
-# 3. Фронтенд (в другом терминале)
-cd frontend
-npm start                   # http://localhost:5500
+npm run dev
 ```
-Фронтенд можно открыть и через Live Server в VS Code (порт 5500). Адрес API задаётся в `frontend/js/config.js`.
+Откройте **http://localhost:3000**: бэкенд сам раздаёт фронтенд. API доступен по адресу `http://localhost:3000/api`.
 
 **Демо-вход:** телефон `87010000001`, пароль `qazan123` (Еламан). Другие пользователи: `87010000002` … `87010000006`, пароль тот же.
 
-Другие команды бэкенда: `npm test` — автотесты (пересоздают базу), `npm run db:studio` — Drizzle Studio.
+| Команда (в `backend`) | Что делает |
+|---|---|
+| `npm run dev` | запуск с автоперезапуском |
+| `npm run db:reset` | пересоздать таблицы и тестовые данные |
+| `npm test` | автотесты API (пересоздают базу) |
+
+**Внешний PostgreSQL (по желанию).** `docker compose up -d` (или свой PostgreSQL), затем `copy .env.example .env` и раскомментируйте `DATABASE_URL`. Код и SQL-файлы одинаковые для обоих вариантов.
 
 ## База данных
 

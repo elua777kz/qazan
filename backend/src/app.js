@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { authRouter, meRouter } from './routes/auth.js';
@@ -20,4 +22,8 @@ app.use('/api/circles', circlesRouter);
 app.use('/api/payments', paymentsRouter);
 
 app.use('/api', notFound);
+
+// Фронтенд раздаётся тем же сервером: http://localhost:3000
+app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'frontend')));
+
 app.use(errorHandler);

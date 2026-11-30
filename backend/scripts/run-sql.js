@@ -1,21 +1,14 @@
-// Выполняет SQL-файлы через DATABASE_URL (psql не нужен).
-// node scripts/run-sql.js sql/schema.sql sql/seed.sql
-import 'dotenv/config';
-import fs from 'node:fs';
-import pg from 'pg';
+// Выполняет SQL-файлы из папки sql/: node scripts/run-sql.js schema.sql seed.sql
+import { runSql, closeDb, dbMode } from '../src/db.js';
 
-const files = process.argv.slice(2);
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const files = process.argv.slice(2).map((f) => f.replace(/^sql[\\/]/, ''));
 try {
-  await client.connect();
-  for (const f of files) {
-    await client.query(fs.readFileSync(f, 'utf8'));
-    console.log(`✓ ${f}`);
-  }
+  await runSql(...files);
+  files.forEach((f) => console.log(`✓ sql/${f}`));
+  console.log(`База: ${dbMode === 'pglite' ? 'встроенный PostgreSQL (backend/pgdata)' : 'PostgreSQL из DATABASE_URL'}`);
 } catch (e) {
   console.error(`Ошибка: ${e.message}`);
-  if (e.code === 'ECONNREFUSED') console.error('PostgreSQL не запущен. Запустите: docker compose up -d');
   process.exitCode = 1;
 } finally {
-  await client.end();
+  await closeDb();
 }

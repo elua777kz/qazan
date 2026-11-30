@@ -1,18 +1,16 @@
 // Интеграционные тесты API. ВНИМАНИЕ: пересоздают базу из sql/schema.sql + sql/seed.sql
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { app } from '../src/app.js';
-import { pool } from '../src/db.js';
+import { resetDb, closeDb } from '../src/db.js';
 
 let base, server;
 before(async () => {
-  await pool.query(fs.readFileSync('sql/schema.sql', 'utf8'));
-  await pool.query(fs.readFileSync('sql/seed.sql', 'utf8'));
+  await resetDb();
   await new Promise((r) => { server = app.listen(0, r); });
   base = `http://localhost:${server.address().port}/api`;
 });
-after(async () => { server.close(); await pool.end(); });
+after(async () => { server.close(); await closeDb(); });
 
 const call = async (method, url, body, token) => {
   const res = await fetch(base + url, {
